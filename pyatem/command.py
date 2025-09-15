@@ -318,9 +318,9 @@ class ColorGeneratorCommand(Command):
         if self.luma is not None:
             mask |= 0x04
 
-        hue = 0 if self.hue is None else int(self.hue * 10)
-        saturation = 0 if self.saturation is None else int(self.saturation * 1000)
-        luma = 0 if self.luma is None else int(self.luma * 1000)
+        hue = 0 if self.hue is None else int(float(self.hue) * 10)
+        saturation = 0 if self.saturation is None else int(float(self.saturation) * 1000)
+        luma = 0 if self.luma is None else int(float(self.luma) * 1000)
         data = struct.pack('>BB 3H', mask, self.index, hue, saturation, luma)
         return self._make_command('CClV', data)
 
