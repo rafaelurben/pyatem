@@ -69,6 +69,20 @@ class ApiRequestHandler(AuthRequestHandler):
 
         hw = part[0]
         fieldname = part[1]
+
+        if fieldname == "bulksupport":
+            return self.response({'bulksupport': True})
+        if fieldname == "bulk" and len(part) == 3:
+            fieldnames = part[2].split(",")
+            result = {}
+            for fieldname in fieldnames:
+                if fieldname in self.threadpool['hardware'][hw].switcher.mixerstate:
+                    field = self.threadpool['hardware'][hw].switcher.mixerstate[fieldname]
+                    result[fieldname] = field
+                else:
+                    return self.response({'error': 'unknown field: '+fieldname}, 404)
+            return self.response(result)
+
         if fieldname in self.threadpool['hardware'][hw].switcher.mixerstate:
             field = self.threadpool['hardware'][hw].switcher.mixerstate[fieldname]
             return self.response(field)
