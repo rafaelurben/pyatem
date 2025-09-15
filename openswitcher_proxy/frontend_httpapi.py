@@ -35,6 +35,7 @@ class ApiRequestHandler(AuthRequestHandler):
     def response(self, data, status=200):
         self.send_response(status)
         self.send_header('Content-type', 'application/json')
+        self.send_header('Access-Control-Allow-Origin', '*')
         self.end_headers()
         raw = json.dumps(data, cls=FieldEncoder, indent=2)
         self.wfile.write(raw.encode())

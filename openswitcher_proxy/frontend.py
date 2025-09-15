@@ -16,6 +16,7 @@ class AuthRequestHandler(BaseHTTPRequestHandler):
                 self.send_response(401)
                 self.send_header('WWW-Authenticate', 'Basic realm="OpenSwitcher"')
                 self.send_header('Content-type', 'text/html')
+                self.send_header('Access-Control-Allow-Origin', '*')
                 self.end_headers()
                 self.wfile.write('Authentication required'.encode())
                 return False
